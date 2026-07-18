@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+    <!-- ══════════════════════════════════════════════════════════════════
+         ⚡ QUICK LAUNCH CONFIG — EDYTUJ TYLKO TĘ LINIĘ PRZED LAUNCHEM ⚡
+         Wklej contract address tokena między cudzysłowy. Pusty "" =
+         przycisk pokazuje "CA — coming at launch" (zablokowany).
+         Po wklejeniu CA przycisk sam się aktywuje i kopiuje adres po kliku.
+         ══════════════════════════════════════════════════════════════════ -->
+    <script>window.MARSHIBA_CA = "";</script>
+    <style>
+        /* ── Poprawki 2026-07-13 ──
+           1) Tytuły w okienkach: Inter Tight (fancy, ale czytelny) zamiast obrysu (FAQ) i mono (roadmap).
+           2) Klik w menu ląduje na POCZĄTKU sekcji (kotwice z marginesem pod sticky header). */
+        .faq-item h4{font-family:"Inter Tight","Inter",sans-serif!important;-webkit-text-fill-color:#fff!important;
+                     -webkit-text-stroke:0!important;color:#fff;font-weight:700;letter-spacing:.01em}
+        .roadmap-item h4{font-family:"Inter Tight","Inter",sans-serif!important;font-weight:700;letter-spacing:.02em}
+        #about .vstack h4,#game .vstack h4{font-family:"Inter Tight","Inter",sans-serif!important;font-weight:700}
+        #about,#game,#tokenomics,#roadmap,#faq{scroll-margin-top:84px}
+    </style>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MarShiba — Colonize Mars 🐕🔴</title>
+        <link rel="icon" type="image/png" href="favicon.ico"/>
+        <meta name="description" content="MarShiba — the multiplayer Mars colonization game, the first dog on Mars. Claim land, build your colony and survive the Sols, right in your browser. Powered by $MARSHIBA on Solana.">
+        <meta name="keywords" content="marshiba, mars, solana, meme token, colony game, mars plot, survival builder, web game, first dog on mars, $MARSHIBA">
+        <link rel="canonical" href="/">
+        <meta name="theme-color" content="#FFBA00">
+
+        <!-- Open Graph Tags -->
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="MarShiba — Colonize Mars 🐕🔴">
+        <meta property="og:description" content="Claim a plot, build your colony, keep your Shiba alive and survive the Sols. A multiplayer Mars builder you play in your browser. Powered by $MARSHIBA on Solana. 🐕🔴">
+        <meta property="og:url" content="/">
+        <meta property="og:site_name" content="MarShiba">
+        <meta property="og:image" content="/assets/images/og-image.png">
+        <meta property="og:image:width" content="1500">
+        <meta property="og:image:height" content="500">
+        <meta property="og:image:type" content="image/png">
+
+        <!-- Twitter Card Tags -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@PlayMarshiba">
+        <meta name="twitter:title" content="MarShiba — Colonize Mars 🐕🔴">
+        <meta name="twitter:description" content="Claim a plot, build your colony, keep your Shiba alive. A multiplayer Mars builder in your browser. 🐕🔴">
+        <meta name="twitter:image" content="/assets/images/og-image.png">
+
+        <link rel="canonical" href="/">
+
+        <!-- preload head styles -->
+        <link rel="preload" href="assets/css/unicons.min.css" as="style">
+        <link rel="preload" href="assets/css/swiper-bundle.min.css" as="style">
+        <link rel="preload" href="assets/css/magic-cursor.min.css" as="style">
+
+        <!-- preload footer scripts -->
+        <link rel="preload" href="assets/js/libs/jquery.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/scrollmagic.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/swiper-bundle.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/anime.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/typed.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/tilt.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/split-type.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/prettify.min.js" as="script">
+        <link rel="preload" href="assets/js/libs/gsap.min.js" as="script">
+        <link rel="preload" href="assets/js/core/magic-cursor.js" as="script">
+        <link rel="preload" href="assets/js/helpers/data-attr-helper.js" as="script">
+        <link rel="preload" href="assets/js/helpers/swiper-helper.js" as="script">
+        <link rel="preload" href="assets/js/helpers/splitype-helper.js" as="script">
+        <link rel="preload" href="assets/js/helpers/anime-helper.js" as="script">
+        <link rel="preload" href="assets/js/helpers/typed-helper.js" as="script">
+        <link rel="preload" href="assets/js/helpers/tilt-helper.js" as="script">
+        <link rel="preload" href="assets/js/core/marquee.js" as="script">
+        <link rel="preload" href="assets/js/uikit-components-bs.js" as="script">
+        <link rel="preload" href="assets/js/app.js" as="script">
+
+        <!-- app head for bootstrap core -->
+        <script src="assets/js/app-head-bs.js"></script>
+
+        <!-- include uni-core components -->
+        <link rel="stylesheet" href="assets/js/uni-core/css/uni-core.min.css">
+
+        <!-- include styles -->
+        <link rel="stylesheet" href="assets/css/unicons.min.css">
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <link rel="stylesheet" href="assets/css/prettify.min.css">
+        <link rel="stylesheet" href="assets/css/magic-cursor.min.css">
+
+
+
+        <!--style dla kopiowania CA na mobilnym-->
+
+        <style>
+            .ca-display {
+              display: inline-block;
+              max-width: none;
+              overflow: visible;
+              text-overflow: unset;
+              white-space: nowrap;
+            }
+            
+            @media (max-width: 640px) {
+              .ca-display {
+                max-width: 220px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
+            }
+            </style>
+
+
+
+
+
+<!--style dla kopiowania CA na mobilnym + logo na mobile-->
+
+<style>
+    .ca-display {
+      display: inline-block;
+      max-width: none;
+      overflow: visible;
+      text-overflow: unset;
+      white-space: nowrap;
+    }
+    
+    @media (max-width: 640px) {
+      .ca-display {
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    /* === LOGO NA ŚRODKU TYLKO NA MOBILE === */
+    @media (max-width: 991px) {
+        .uc-navbar-left {
+            flex: 1 !important;
+            display: flex !important;
+            justify-content: center !important;
+        }
+        .uc-navbar-center {
+            display: none !important;
+        }
+    }
+
+    /* Desktop - wszystko normalnie */
+    @media (min-width: 992px) {
+        .uc-navbar-left {
+            justify-content: flex-start !important;
+        }
+    }
+</style>
+
+
+
+
+        <!-- include main style -->
+        <link rel="stylesheet" href="assets/css/theme/main.min.purge.css">
+
+        <!-- include scripts -->
+        <script src="assets/js/uni-core/js/uni-core-bundle.min.js"></script>
+    </head>
+    <body class="uni-body panel uni-body panel bg-gray-700 text-white overflow-x-hidden disable-cursor">
+
+
+
+
+<!-- ==================== GLOBAL CONFIG ==================== -->
+<script>
+    const CONFIG = {
+        CA: "0x0000000000000000011110000000000000000000",        // ← Tutaj wklejasz CA
+        DEXSCREENER: "https://dexscreener.com/",       // ← Tutaj wklejasz link do DexScreener
+        TOKEN_SYMBOL: "MARSHIBA"
+    };
+</script>
+<!-- ====================================================== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!--  GDPR modal -->
+        <div id="uc-gdpr-notification" class="uc-gdpr-notification uc-notification min-w-1/2 uc-notification-bottom-left lg:m-2">
+            <div class="uc-notification-message vstack lg:hstack items-end gap-2 lg:gap-4 lg:p-3 bg-white text-dark border rounded-1-5 min-w-1/2">
+                <a id="uc-close-gdpr-notification" class="uc-notification-close text-dark" data-uc-close></a>
+                <div class="vstack">
+                    <h2 class="h5 ft-primary fw-bold -ls-1 m-0 text-dark">GDPR Compliance</h2>
+                    <p class="fs-6 mt-1">We use cookies to ensure you get the best experience on our website. By continuing to use our site, you accept our use of cookies, <a href="page-privacy.html" class="uc-link text-underline">privacy policy</a> and <a href="page-terms.html" class="uc-link text-underline">terms of service</a>.</p>
+                </div>
+                <button class="btn btn-sm btn-primary px-2" id="uc-accept-gdpr">Accept</button>
+            </div>
+        </div>
+
+
+        <!--  Bottom Actions Sticky -->
+        <div class="backtotop-wrap position-fixed bottom-0 end-0 z-99 m-2 vstack">
+            <a class="btn btn-sm p-0 bg-yellow text-black border border-2 border-black contrast-shadow-sm w-48px h-48px rounded-circle" href="to_top" data-uc-backtotop>
+                <img class="icon icon-3" src="assets/images/icons/chevron-up.svg" alt="to-top" data-uc-svg>
+            </a>
+        </div>
+
+        <!-- Header start -->
+        <header class="uc-header header-three uc-navbar-sticky-wrap z-999 uc-dark" data-uc-sticky="start: 100vh; animation: uc-animation-slide-top; sel-target: .uc-navbar-container; cls-active: uc-navbar-sticky; cls-inactive: uc-navbar-transparent; end: !*;">
+            <nav class="uc-navbar-container bg-transparent mt-3 xl:mt-4 uc-navbar-float ft-tertiary z-1" data-anime="translateY: [-40, 0]; opacity: [0, 1]; duration: 750; delay: 0;">
+                <div class="uc-navbar-main" style="--uc-nav-height: 100px">
+                    <div class="container">
+                        <div class="uc-navbar min-h-64px lg:min-h-80px xl:min-h-100px ps-2 pe-1 lg:px-4 bg-white bg-opacity-10 rounded-2 lg:rounded-3 border border-1 border-black backdrop-2" 
+     data-uc-navbar=" animation: uc-animation-slide-top-small; duration: 150;">
+
+    <!-- LOGO - wyśrodkowane na mobile -->
+    <div class="uc-navbar-left flex-1 lg:flex-none flex justify-center lg:justify-start">
+        <div class="uc-logo">
+            <a class='panel text-none w-150px xl:w-auto' href='/'>
+                <img src="assets/images/logo-dark.svg" alt="First Doge On Mars">
+            </a>
+        </div>
+    </div>
+
+    <!-- MENU - tylko desktop -->
+    <div class="uc-navbar-center flex-1 justify-center hidden lg:flex">
+        <ul class="uc-navbar-nav fs-4 gap-3 lg:gap-4 fw-semibold text-white" data-uc-scrollspy-nav="closet: > *; offset: 48; scroll: true;">
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#game">The Game</a></li>
+            <li><a href="#tokenomics">Token</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </div>
+
+    <!-- PRAWY PRZYCISK -->
+    <div class="uc-navbar-right flex-1 lg:flex-none flex justify-end items-center gap-2">
+
+        <!-- Desktop -->
+        <a class="btn btn-sm xl:btn-md border border-2 border-black bg-gradient-45n from-secondary to-tertiary contrast-shadow -rotate-2 hover:rotate-0 d-none lg:d-inline-flex"
+           style="--shadowColor: var(--color-secondary)"
+           href="https://mars.marshiba.com"
+           target="_blank">
+            <span class="text-black d-flex items-center gap-1">Play ↗</span>
+        </a>
+
+        <!-- Mobile only -->
+        <a class="d-inline-flex lg:d-none items-center gap-1 border border-2 border-black bg-gradient-45n from-secondary to-tertiary contrast-shadow"
+           style="--shadowColor:var(--color-secondary);padding:5px 10px;border-radius:8px;font-size:.7rem;font-weight:700;color:#000;text-decoration:none;box-shadow:2px 2px 0 #000;white-space:nowrap;"
+           href="https://mars.marshiba.com"
+           target="_blank">
+            🔴 Play
+        </a>
+
+    </div>
+</div>
+</div>
+
+                            
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Header end -->
+
+        <!-- Wrapper start -->
+        <div id="wrapper" class="wrap">
+
+            <!-- Hero start -->
+            <div id="hero_header" class="hero-header section panel overflow-hidden">
+                <div class="section-outer py-9 lg:py-10 min-h-650px sm:min-h-600px lg:min-h-750px xl:min-h-1170px">
+                    <img class="position-absolute start-0 top-0 w-100 d-none sm:d-block" src="assets/images/home-one/hero.svg" alt="Image">
+                    <img class="position-absolute start-0 top-0 w-100 mt-8 sm:d-none" src="assets/images/home-one/hero-mobile-01.svg" alt="Image">
+                    <img class="position-absolute start-0 bottom-0 w-100 sm:d-none" src="assets/images/home-one/hero-mobile-02.svg" alt="Image">
+                    <div class="container">
+                        <div class="section-inner panel">
+                            <div class="panel vstack items-center gap-2 lg:gap-3 xl:gap-4 sm:max-w-650px lg:max-w-800px xl:max-w-1000px mx-auto text-center px-2 lg:px-0 mt-7 sm:mt-9 xl:mt-10" data-anime="targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                <h1 class="h5 sm:h2 lg:h1 xl:display-6 mb-0 ls-0 text-white text-uppercase ls-0 xl:mt-4"><span class="text-tertiary">THE FIRST DOG </span><span class="text-gradient bg-gradient-45n from-secondary to-tertiary">ON MARS.</span></h1>
+                                <!-- Desktop subtitle -->
+                                <p class="fs-4 xl:fs-3 d-none sm:d-block">Own land on Mars. Build your colony. Trade with real players. 🐕🔴<br/><span class="fs-5 xl:fs-4" style="opacity:.6;">Occupy Mars 🔴 &nbsp;·&nbsp; the dog landed before Elon did 🐕</span></p>
+                                <!-- Mobile subtitle -->
+                                <p class="fs-5 d-block sm:d-none" style="opacity:.8;">Own land. Build. Trade. Survive Mars. 🐕🔴</p>
+                                <div class="vstack sm:hstack justify-center gap-3 mt-1 sm:mt-2">
+                                   
+                                   
+                                    <a class="btn btn-md sm:btn-xl xl:btn-2xl px-4 xl:px-6 border border-3 border-black bg-gradient-45n from-secondary to-tertiary contrast-shadow -rotate-2 hover:rotate-0"
+   style="--shadowColor: var(--color-secondary)"
+   href="https://mars.marshiba.com" target="_blank" rel="noopener">
+
+    <span class="text-black">Enter the Game</span>
+    <span class="fs-4 mb-narrow">🚀</span>
+</a>
+
+                                        <a class='btn btn-md sm:btn-xl xl:btn-2xl px-4 xl:px-6 border border-3 border-black bg-gradient-45n from-fifth to-quaternary contrast-shadow rotate-2 hover:rotate-0 cursor-pointer' href='/docs' style='--shadowColor: var(--color-secondary)'>
+
+                                         <span class="text-black">Read Docs</span>
+                                         <span class="fs-4 mb-narrow">📖</span>
+                                     </a>
+                                </div>
+
+                                <div class="mt-4" style="display:flex;justify-content:center;width:100%;">
+                                    <button id="hero-ca-pill" type="button"
+                                        style="max-width:min(560px,92vw);display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;border:2px solid #000;background:#2e2e33;color:#cfcfd6;font-weight:700;cursor:not-allowed;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;box-shadow:3px 3px 0 #000;opacity:.92;">
+                                        <span style="flex:none;background:#000;color:#ffba00;border-radius:999px;padding:2px 9px;font-size:.7rem;letter-spacing:.06em;">CA</span>
+                                        <span id="hero-ca-addr" style="word-break:break-all;text-align:left;line-height:1.3;">coming at launch</span>
+                                        <span id="hero-ca-ic" style="flex:none;">🔒</span>
+                                    </button>
+                                </div>
+                                <script>
+                                (function(){
+                                  var ca = (window.MARSHIBA_CA || "").trim();
+                                  if (!ca) return;
+                                  var pill = document.getElementById('hero-ca-pill'), addr = document.getElementById('hero-ca-addr'), ic = document.getElementById('hero-ca-ic');
+                                  addr.textContent = ca; ic.textContent = "📋";
+                                  pill.style.background = "linear-gradient(45deg,var(--color-secondary),var(--color-tertiary))";
+                                  pill.style.color = "#000"; pill.style.opacity = "1"; pill.style.cursor = "pointer";
+                                  pill.addEventListener("click", function(){
+                                    if (navigator.clipboard) navigator.clipboard.writeText(ca);
+                                    ic.textContent = "✅"; setTimeout(function(){ ic.textContent = "📋"; }, 1400);
+                                  });
+                                })();
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero end -->
+
+            <!-- Text Marquee Start -->
+            <div class="h3 xl:h2 fw-medium py-4 xl:py-6 my-3 reverse bg-secondary -rotate-2 text-black text-uppercase ls-0" data-uc-marquee="clone: 3; gap: 64; reverse: true;" style="--gap: 32px">
+                <div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>SUCH LAND</span>
+                        <div>🔴</div>
+                        <span>VERY MARS</span>
+                        <div>🏗️</div>
+                        <span>MUCH COLONY</span>
+                        <div>🚀</div>
+                        <span>FIRST DOG ON MARS</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>SUCH LAND</span>
+                        <div>🔴</div>
+                        <span>VERY MARS</span>
+                        <div>🏗️</div>
+                        <span>MUCH COLONY</span>
+                        <div>🚀</div>
+                        <span>FIRST DOG ON MARS</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>SUCH LAND</span>
+                        <div>🔴</div>
+                        <span>VERY MARS</span>
+                        <div>🏗️</div>
+                        <span>MUCH COLONY</span>
+                        <div>🚀</div>
+                        <span>FIRST DOG ON MARS</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>SUCH LAND</span>
+                        <div>🔴</div>
+                        <span>VERY MARS</span>
+                        <div>🏗️</div>
+                        <span>MUCH COLONY</span>
+                        <div>🚀</div>
+                        <span>FIRST DOG ON MARS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Marquee end -->
+
+            <!-- Section start -->
+            <div id="about" class="about section panel overflow-hidden">
+                <div class="section-outer panel pt-6 sm:pt-8 lg:pt-9 xl:pt-10">
+                    <div class="container sm:max-w-md xl:max-w-lg">
+                        <div class="section-inner panel">
+
+                            <!-- Header -->
+                            <div class="section-header panel sm:max-w-500px xl:max-w-650px mx-auto mb-6 sm:mb-8 text-center" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                <div class="category">
+                                    <div class="rotate-2">
+                                        <span class="fs-5 xl:fs-4 text-secondary fw-bold">Our Story</span>
+                                    </div>
+                                </div>
+                                <h2 class="h5 sm:h3 xl:h2 mb-0 mt-2 text-white text-uppercase ls-0 -rotate-1">About MARSHIBA 🚀</h2>
+                                <p class="fs-6 sm:fs-5 xl:fs-4 mt-3 mb-0" style="opacity:.75;">
+                                    While the world watched rockets, the first dog quietly landed on Mars. 🐕<br/>
+                                    One meme. Three layers. A living on-chain world.
+                                </p>
+                            </div>
+
+                            <!-- Three Layer Cards -->
+                            <div class="row child-cols-12 sm:child-cols-4 g-3 sm:g-4 xl:g-5 mb-6 sm:mb-8" data-anime="onview: -200; targets: >*; translateY: [40, 0]; opacity: [0, 1]; delay: anime.stagger(120, {start: 200});">
+
+                                <!-- Layer 1 -->
+                                <div>
+                                    <div class="vstack gap-3 p-4 xl:p-5 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:2rem; line-height:1;">🐕</div>
+                                        <div>
+                                            <span class="fs-6 text-secondary fw-bold text-uppercase" style="letter-spacing:.08em;">Layer 1 — The Token</span>
+                                            <h4 class="h5 xl:h4 text-white mt-1 mb-2">$MARSHIBA on Solana</h4>
+                                            <p class="fs-6 xl:fs-5 m-0" style="opacity:.75;">Fair-launched on Solana — no presale, no team bags. Every in-game trade <em>burns supply</em>. 🔥</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Layer 2 -->
+                                <div>
+                                    <div class="vstack gap-3 p-4 xl:p-5 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:2rem; line-height:1;">🔴</div>
+                                        <div>
+                                            <span class="fs-6 text-secondary fw-bold text-uppercase" style="letter-spacing:.08em;">Layer 2 — The Land</span>
+                                            <h4 class="h5 xl:h4 text-white mt-1 mb-2">Own Land on Mars</h4>
+                                            <p class="fs-6 xl:fs-5 m-0" style="opacity:.75;">Real parcels tied to your wallet — one per world. Your base <em>works 24/7</em>, even while you sleep. 🔴</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Layer 3 -->
+                                <div>
+                                    <div class="vstack gap-3 p-4 xl:p-5 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:2rem; line-height:1;">🧬</div>
+                                        <div>
+                                            <span class="fs-6 text-secondary fw-bold text-uppercase" style="letter-spacing:.08em;">Layer 3 — The Game</span>
+                                            <h4 class="h5 xl:h4 text-white mt-1 mb-2">Build &amp; Survive</h4>
+                                            <p class="fs-6 xl:fs-5 m-0" style="opacity:.75;">A colony builder in your browser. Mine, produce, trade — survive the Sols. No PvP, pure efficiency. 🏗️</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Closing tagline -->
+                            <div class="text-center" data-anime="onview: -100; translateY: [16, 0]; opacity: [0, 1]; delay: 200;">
+                                <p class="fs-5 xl:fs-4 mb-0" style="color: var(--color-secondary); font-weight:600;">
+                                    From a meme… to a living Mars economy. 🐾🚀
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section end -->
+
+            <!-- Section start: THE GAME -->
+            <div id="game" class="game section panel overflow-hidden">
+                <div class="section-outer panel pt-2 pb-6 sm:pb-8 lg:pb-9">
+                    <div class="container sm:max-w-md xl:max-w-lg">
+                        <div class="section-inner panel">
+                            <div class="section-header panel sm:max-w-500px xl:max-w-700px mx-auto mb-6 sm:mb-8 text-center" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                <div class="category">
+                                    <div class="rotate-2">
+                                        <span class="fs-5 xl:fs-4 text-secondary fw-bold">Gameplay</span>
+                                    </div>
+                                </div>
+                                <h2 class="h5 sm:h3 xl:h2 mb-0 mt-2 text-white text-uppercase ls-0 -rotate-1">How Mars Works 🔴</h2>
+                                <p class="fs-6 sm:fs-5 xl:fs-4 mt-3 mb-0" style="opacity:.75;">
+                                    One rule: <strong>everything on Mars is made, hauled and sold by players.</strong>
+                                </p>
+                            </div>
+                            <div class="row child-cols-12 sm:child-cols-6 lg:child-cols-4 g-3 sm:g-4" data-anime="onview: -200; targets: >*; translateY: [40, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                <div>
+                                    <div class="vstack gap-2 p-4 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:1.8rem; line-height:1;">⛏️</div>
+                                        <h4 class="h6 xl:h5 text-white m-0">Mine the Frontier</h4>
+                                        <p class="fs-6 m-0" style="opacity:.75;">Iron, Silicon, Ice, gold — and Diamonds deep in the wastes. Further = richer.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="vstack gap-2 p-4 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:1.8rem; line-height:1;">🏗️</div>
+                                        <h4 class="h6 xl:h5 text-white m-0">Power Your Base</h4>
+                                        <p class="fs-6 m-0" style="opacity:.75;">Solar-powered factories make oxygen, food and water — even while you're offline.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="vstack gap-2 p-4 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:1.8rem; line-height:1;">🚙</div>
+                                        <h4 class="h6 xl:h5 text-white m-0">Drive &amp; Maintain</h4>
+                                        <p class="fs-6 m-0" style="opacity:.75;">Rovers reach the far deposits… and wear down. Repair, upgrade, repeat.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="vstack gap-2 p-4 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:1.8rem; line-height:1;">📋</div>
+                                        <h4 class="h6 xl:h5 text-white m-0">Work for Gold</h4>
+                                        <p class="fs-6 m-0" style="opacity:.75;">Daily contracts and player bounties pay Gold for real work.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="vstack gap-2 p-4 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:1.8rem; line-height:1;">🌍</div>
+                                        <h4 class="h6 xl:h5 text-white m-0">Many Worlds, One Economy</h4>
+                                        <p class="fs-6 m-0" style="opacity:.75;">Land is local, wealth is global — one market across all of Mars.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="vstack gap-2 p-4 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1 h-100" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <div style="font-size:1.8rem; line-height:1;">🥊</div>
+                                        <h4 class="h6 xl:h5 text-white m-0">SOL Arena</h4>
+                                        <p class="fs-6 m-0" style="opacity:.75;">Optional 1v1 duels for a Gold stake. Winner takes the pot.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-6 sm:mt-8" data-anime="onview: -100; translateY: [16, 0]; opacity: [0, 1]; delay: 200;">
+                                <p class="fs-6 sm:fs-5 mb-0" style="opacity:.6;">Want every mechanic explained? <a href="https://mars.marshiba.com/howto" target="_blank" rel="noopener" style="color: var(--color-secondary); font-weight:600;">Read the full player guide →</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section end -->
+
+            <!-- Section start -->
+            <div id="numbers" class="numbers section panel overflow-hidden">
+                <div class="section-outer panel py-6 sm:py-8 lg:py-9 xl:py-10">
+                    <div class="container sm:max-w-lg">
+                        <div class="section-inner panel">
+                            <div class="section-content panel text-center">
+                                <div class="row child-cols-12 sm:child-cols-6 justify-center g-4 sm:gx-3 sm:gy-6 xl:gx-4 xl:gy-8" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                    <div>
+                                        <div class="numbers-item vstack items-center gap-1 px-6 py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h2 class="h3 xl:h2 m-0 text-secondary">100%</h2>
+                                            <span class="fs-5 xl:fs-4">COMMUNITY OWNED</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="numbers-item vstack items-center gap-1 px-6 py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h2 class="h3 xl:h2 m-0 text-secondary">#1st</h2>
+                                            <span class="fs-5 xl:fs-4">doge token on mars</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="numbers-item vstack items-center gap-1 px-6 py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h2 class="h3 xl:h2 m-0 text-secondary">NO PvP</h2>
+                                            <span class="fs-5 xl:fs-4">only efficiency wins 🏆</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="numbers-item vstack items-center gap-1 px-6 py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h2 class="h3 xl:h2 m-0 text-secondary">BROWSER 🎮</h2>
+                                            <span class="fs-5 xl:fs-4">play free, no install</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="section-footer panel d-flex justify-center mt-4 sm:mt-8 xl:mt-9" data-anime="onview: -100; translateY: [24, 0]; opacity: [0, 1]; delay: 200;">
+                                <a class="btn btn-md sm:btn-xl xl:btn-2xl px-4 xl:px-6 border border-3 border-black bg-gradient-45n from-secondary to-tertiary contrast-shadow -rotate-2 hover:rotate-0" style="--shadowColor: var(--color-secondary)" href="https://mars.marshiba.com" target="_blank" rel="noopener">
+                                    <span class="text-black">Land on Mars — Play!</span>
+                                    <span class="fs-4 mb-narrow">🚀</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section end -->
+
+            <!-- Section start -->
+            <div id="tokenomics" class="tokenomics section panel">
+                <div class="section-outer panel py-4 sm:py-6 lg:py-8 xl:py-10">
+                    <div class="container sm:max-w-lg xl:max-w-xl">
+                        <div class="section-inner panel">
+                            <div class="section-header panel sm:max-w-600px xl:max-w-800px mx-auto mb-6 sm:mb-8 xl:mb-9 text-center" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                <div class="category">
+                                    <div class="-rotate-2">
+                                        <span class="fs-5 xl:fs-4 text-secondary fw-bold">Features</span>
+                                    </div>
+                                </div>
+                                <h2 class="title h4 sm:h3 xl:h2 my-2 text-white text-uppercase ls-0">Token Info!</h2>
+                                <p class="desc fs-6 sm:fs-5 xl:fs-4">Fair Launch • Deflationary Burn 🔥 • Real In-Game Utility • Community Owned</p>
+                                <div class="d-flex justify-center mt-4">
+                                    <a id="ca-button"
+   class="btn btn-md sm:btn-xl xl:btn-2xl px-4 xl:px-6 border border-3 border-black contrast-shadow -rotate-2"
+   style="--shadowColor:#333; background:#3a3a3a; opacity:.55; pointer-events:none; cursor:not-allowed; max-width:92vw; overflow:hidden;"
+   href="#" aria-disabled="true">
+
+    <span class="ca-display" id="ca-display" style="color:#ddd; text-overflow:ellipsis; overflow:hidden;">
+        CA — coming at launch
+    </span>
+    <span class="fs-4 mb-narrow" id="ca-icon">🔒</span>
+</a>
+<script>
+/* CA z QUICK LAUNCH CONFIG (góra pliku): wklejony adres aktywuje przycisk (klik = kopiuj). */
+(function(){
+  var ca = (window.MARSHIBA_CA || "").trim();
+  if (!ca) return;
+  var btn = document.getElementById('ca-button'), disp = document.getElementById('ca-display'), ic = document.getElementById('ca-icon');
+  disp.textContent = ca.length > 22 ? ca.slice(0, 10) + "…" + ca.slice(-8) : ca;
+  disp.style.color = "#000"; ic.textContent = "📋";
+  btn.style.background = "linear-gradient(45deg, var(--color-secondary), var(--color-tertiary))";
+  btn.style.opacity = "1"; btn.style.pointerEvents = "auto"; btn.style.cursor = "pointer";
+  btn.removeAttribute("aria-disabled");
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    navigator.clipboard && navigator.clipboard.writeText(ca);
+    ic.textContent = "✅"; setTimeout(function(){ ic.textContent = "📋"; }, 1500);
+  });
+})();
+</script>
+                                </div>
+                            </div>
+                            <div class="section-content panel">
+                                <div class="row child-cols-12 sm:child-cols-6 lg:child-cols-3 items-center g-4 sm:g-3 xl:g-5">
+                                    <div class="order-2 sm:order-1">
+                                        <div class="panel">
+                                            <div class="row child-cols-12 g-4 sm:g-8 xl:g-9" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 400});">
+                                                <div>
+                                                    <div class="features-item p-3 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                                        
+                                                        <p class="fs-5 xl:fs-4 mb-1">🚀 Fair Launch</p>
+                                                    <p class="fs-6 xl:fs-5 m-0" style="opacity:.8;">No presale, no insiders, no team allocation — everyone starts from the same block.</p>
+                                                </div>
+                                                </div>
+                                                <div>
+                                                    <div class="features-item p-3 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                                        <p class="fs-5 xl:fs-4 mb-1">🔥 Deflationary by Design</p>
+                                                    <p class="fs-6 xl:fs-5 m-0" style="opacity:.8;"><strong>2.5% of every in-game trade is burned.</strong> Supply only shrinks.</p>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col sm:d-none lg:d-block order-1 sm:order-2">
+                                        <div class="features-image panel" data-anime="onview: -300; translateY: [24, 0]; opacity: [0, 1]; delay: 200;">
+                                            <img src="assets/images/home-one/02.svg" alt="Image">
+                                        </div>
+                                    </div>
+                                    <div class="order-2 sm:order-2">
+                                        <div class="panel">
+                                            <div class="row child-cols-12 g-4 sm:g-8 xl:g-9" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 400});">
+                                                <div>
+                                                    <div class="features-item p-3 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                                        <p class="fs-5 xl:fs-4 mb-1">🪙 Real In-Game Utility</p>
+                                                    <p class="fs-6 xl:fs-5 m-0" style="opacity:.8;">Buys land and bases, gates world entry, powers the P2P exchange — <strong>95% goes to the seller</strong>.</p>
+                                                </div>
+                                                </div>
+                                                <div>
+                                                    <div class="features-item p-3 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                                        <p class="fs-5 xl:fs-4 mb-1">🐾 Community Driven</p>
+                                                    <p class="fs-6 xl:fs-5 m-0" style="opacity:.8;">The game is live, the economy is player-run — the mission belongs to the holders.</p>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+
+
+                                
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section end -->
+
+            <!-- Text Marquee Start -->
+            <div class="h3 xl:h2 fw-medium py-4 xl:py-6 my-3 reverse bg-primary rotate-2 text-secondary text-uppercase ls-0" data-uc-marquee="clone: 3; gap: 64; reverse: true;" style="--gap: 32px">
+                <div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>MUCH MARS</span>
+                        <div>🔴</div>
+                        <span>VERY COLONY</span>
+                        <div>💰</div>
+                        <span>SUCH ECONOMY</span>
+                        <div>🚀</div>
+                        <span>WOW</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>MUCH MARS</span>
+                        <div>🔴</div>
+                        <span>VERY COLONY</span>
+                        <div>💰</div>
+                        <span>SUCH ECONOMY</span>
+                        <div>🚀</div>
+                        <span>WOW</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>MUCH MARS</span>
+                        <div>🔴</div>
+                        <span>VERY COLONY</span>
+                        <div>💰</div>
+                        <span>SUCH ECONOMY</span>
+                        <div>🚀</div>
+                        <span>WOW</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🐕</div>
+                        <span>MUCH MARS</span>
+                        <div>🔴</div>
+                        <span>VERY COLONY</span>
+                        <div>💰</div>
+                        <span>SUCH ECONOMY</span>
+                        <div>🚀</div>
+                        <span>WOW</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Marquee end -->
+
+            <!-- Section start -->
+            <div id="roadmap" class="roadmap section panel overflow-hidden">
+                <div class="section-outer panel py-6 sm:py-8 lg:py-9 xl:py-10">
+                    <div class="container sm:max-w-lg xl:max-w-xl">
+                        <div class="section-inner panel">
+                            <div class="section-header panel sm:max-w-500px xl:max-w-800px mx-auto mb-4 sm:mb-6 xl:mb-9 text-center" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                <div class="category">
+                                    <div class="-rotate-2">
+                                        <span class="fs-5 xl:fs-4 text-secondary fw-bold">Story Timeline</span>
+                                    </div>
+                                </div>
+                                <h2 class="h4 sm:h3 xl:h2 mb-0 mt-2 text-white text-uppercase ls-0">Roadmap</h2>
+                            </div>
+                            <div class="section-content panel">
+                                <img class="position-absolute start-50 top-50 translate-middle d-none lg:d-block" src="assets/images/common/line.svg" alt="victor" style="height: 90%">
+                                <div class="row child-cols-12 items-center g-4 sm:g-6 lg:gx-10 lg:gy-8 xl:gy-9">
+                                    <div class="sm:col-8 lg:col-6">
+                                        <div class="roadmap-item panel" data-anime="onview: -300; translateY: [48, 0]; opacity: [0, 1]; delay: 200;">
+                                            <img src="assets/images/home-one/05.svg" alt="victor" class="position-absolute z-1 w-150px xl:w-auto d-none lg:d-block" style="top: -31%; left: 36%">
+                                            <img src="assets/images/home-one/05.svg" alt="victor" class="position-absolute z-1 w-150px xl:w-auto d-none sm:d-block lg:d-none" style="top: -31%; left: 24%">
+                                            <div class="px-3 sm:px-4 py-6 xl:px-6 xl:py-8 border border-1 border-gray-100 border-opacity-40 rounded-4 text-white bg-white bg-opacity-5 rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                                <span class="fw-semibold text-opacity-70">✅ Done</span>
+                                                <h4 class="h5 my-2 xl:my-3 ft-primary text-secondary">Foundation</h4>
+                                                <ul class="uc-list uc-list-disc fs-5 xl:fs-4 m-0">
+                                                    <li>Game development — <strong>beta version live</strong> 🎮</li>
+                                                    <li>Player-to-player trading in-game 🤝</li>
+                                                    <li>$MARSHIBA token launch 🚀</li>
+                                                    <li class="m-0">Token integration — burn mechanism 🔥</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-4 lg:col-6 d-none sm:d-block">
+                                        <div class="panel">
+                                            <h4 class="h5 xl:h4 m-0 text-secondary -rotate-2">Phase #1</h4>
+                                            <img class="position-absolute top-0 d-none xl:d-block" src="assets/images/common/coin.svg" alt="victor" style="left: -15.5%">
+                                            <img class="position-absolute top-0 w-40px d-none lg:d-block xl:d-none" src="assets/images/common/coin.svg" alt="victor" style="left: -19.5%">
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-4 lg:col-6 d-none sm:d-block">
+                                        <div class="panel">
+                                            <h4 class="h5 xl:h4 m-0 text-secondary rotate-2 float-end">Phase #2</h4>
+                                            <img class="position-absolute top-0 d-none xl:d-block" src="assets/images/common/coin.svg" alt="victor" style="right: -15.5%">
+                                            <img class="position-absolute top-0 w-40px d-none lg:d-block xl:d-none" src="assets/images/common/coin.svg" alt="victor" style="right: -19.5%">
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-8 lg:col-6">
+                                        <div class="roadmap-item panel" data-anime="onview: -300; translateY: [48, 0]; opacity: [0, 1]; delay: 200;">
+                                            <img src="assets/images/home-one/06.svg" alt="victor" class="position-absolute z-1 w-200px xl:w-auto d-none sm:d-block" style="top: -31%; right: 5%">
+                                            <div class="px-3 sm:px-4 py-6 xl:px-6 xl:py-8 border border-1 border-gray-100 border-opacity-40 rounded-4 text-white bg-white bg-opacity-5 rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                                <span class="fw-semibold text-opacity-70">⚙️ In progress</span>
+                                                <h4 class="h5 my-2 xl:my-3 ft-primary text-secondary">Growing the Game</h4>
+                                                <ul class="uc-list uc-list-disc fs-5 xl:fs-4 m-0">
+                                                    <li>New features added to the game 🧩</li>
+                                                    <li>Developing the game together with the players 🐾</li>
+                                                    <li class="m-0">New skins &amp; new vehicles 🎨🚙</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-8 lg:col-6">
+                                        <div class="roadmap-item panel" data-anime="onview: -300; translateY: [48, 0]; opacity: [0, 1]; delay: 200;">
+                                            <img src="assets/images/home-one/07.svg" alt="victor" class="position-absolute z-1 w-128px xl:w-auto d-none sm:d-block" style="bottom: -7%; right: 7%">
+                                            <div class="px-3 sm:px-4 py-6 xl:px-6 xl:py-8 border border-1 border-gray-100 border-opacity-40 rounded-4 text-white bg-white bg-opacity-5 -rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                                <span class="fw-semibold text-opacity-70">🔭 On the horizon</span>
+                                                <h4 class="h5 my-2 xl:my-3 ft-primary text-secondary">Full Release</h4>
+                                                <ul class="uc-list uc-list-disc fs-5 xl:fs-4 m-0">
+                                                    <li>Full version of the game 🏁</li>
+                                                    <li>Mobile release — Google Play &amp; App Store 📱</li>
+                                                    <li class="m-0">Even more maps &amp; servers 🗺️</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sm:col-4 lg:col-6 d-none sm:d-block">
+                                        <div class="panel">
+                                            <h4 class="h5 xl:h4 m-0 text-secondary -rotate-2">Phase #3</h4>
+                                            <img class="position-absolute top-0 d-none xl:d-block" src="assets/images/common/coin.svg" alt="victor" style="left: -15.5%">
+                                            <img class="position-absolute top-0 w-40px d-none lg:d-block xl:d-none" src="assets/images/common/coin.svg" alt="victor" style="left: -19.5%">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section end -->
+
+            <!-- Text Marquee Start -->
+            <div class="h3 xl:h2 fw-medium py-4 xl:py-6 my-3 reverse bg-secondary -rotate-2 text-black text-uppercase ls-0" data-uc-marquee="clone: 3; gap: 64; reverse: true;" style="--gap: 32px">
+                <div>
+                    <div class="hstack gap-8">
+                        <div>🫁</div>
+                        <span>so oxygen</span>
+                        <div>☀️</div>
+                        <span>many sols</span>
+                        <div>🐕</div>
+                        <span>very doge</span>
+                        <div>🔴</div>
+                        <span>to the red planet</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🫁</div>
+                        <span>so oxygen</span>
+                        <div>☀️</div>
+                        <span>many sols</span>
+                        <div>🐕</div>
+                        <span>very doge</span>
+                        <div>🔴</div>
+                        <span>to the red planet</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🫁</div>
+                        <span>so oxygen</span>
+                        <div>☀️</div>
+                        <span>many sols</span>
+                        <div>🐕</div>
+                        <span>very doge</span>
+                        <div>🔴</div>
+                        <span>to the red planet</span>
+                    </div>
+                    <div class="hstack gap-8">
+                        <div>🫁</div>
+                        <span>so oxygen</span>
+                        <div>☀️</div>
+                        <span>many sols</span>
+                        <div>🐕</div>
+                        <span>very doge</span>
+                        <div>🔴</div>
+                        <span>to the red planet</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Marquee end -->
+
+            <!-- Section start -->
+            <div id="faq" class="faq section panel overflow-hidden">
+                <div class="section-outer panel py-6 sm:py-8 lg:py-9 xl:py-10">
+                    <div class="container sm:max-w-md xl:max-w-lg">
+                        <div class="section-inner panel" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                            <div class="section-header panel sm:max-w-500px xl:max-w-800px mx-auto mb-4 sm:mb-6 xl:mb-9 text-center" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                                <div class="category">
+                                    <div class="-rotate-2">
+                                        <span class="fs-5 xl:fs-4 text-secondary fw-bold">Frequently Asked Questions</span>
+                                    </div>
+                                </div>
+                                <h2 class="h4 sm:h3 xl:h2 mb-0 mt-2 text-white text-uppercase ls-0">FAQ</h2>
+                            </div>
+                            <div class="section-content panel">
+                                <div class="row child-cols-12 g-3 sm:g-4">
+                                    <div>
+                                        <div class="faq-item panel p-3 sm:p-4 xl:px-6 xl:py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h4 class="h5 xl:h4 stroke-text mb-2">❓ What is MarShiba in one sentence? 🤔</h4>
+                                            <p class="fs-5 xl:fs-4 m-0">
+                                                A free browser game where you own Mars land, build a base and trade with real players — powered by a deflationary Solana token. Meme outside, working economy inside. 🐕🔴
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="faq-item panel p-3 sm:p-4 xl:px-6 xl:py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h4 class="h5 xl:h4 stroke-text mb-2">❓ How do I start playing? 🎮</h4>
+                                            <p class="fs-5 xl:fs-4 m-0">
+                                                Wallet (Phantom, Solflare…), min. <strong>1,000 $MARSHIBA</strong>, one signature at <a href="https://mars.marshiba.com" target="_blank" rel="noopener">mars.marshiba.com</a> — and you're on Mars. No e-mail, no install. 🚀
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="faq-item panel p-3 sm:p-4 xl:px-6 xl:py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h4 class="h5 xl:h4 stroke-text mb-2">❓ Do I have to buy land to play? 🏡</h4>
+                                            <p class="fs-5 xl:fs-4 m-0">
+                                                No — roamers mine, run contracts and trade with zero land. When ready, grab a parcel (one per world; free on the first world, 200 Gold on newer ones). Nobody can raid your base — <strong>no PvP, ever</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="faq-item panel p-3 sm:p-4 xl:px-6 xl:py-8 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                            <h4 class="h5 xl:h4 stroke-text mb-2">❓ How exactly is $MARSHIBA deflationary? 🔥</h4>
+                                            <p class="fs-5 xl:fs-4 m-0">
+                                                Two burn engines run inside the game: <strong>2.5% of every exchange trade</strong> + <strong>1,000 $MARSHIBA per token</strong> minted in the in-game Factory. The more Mars trades, the smaller the supply.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div class="section-footer panel d-flex justify-center mt-6 sm:mt-8" data-anime="onview: -100; translateY: [24, 0]; opacity: [0, 1]; delay: 200;">
+                                <a class="btn btn-md sm:btn-xl xl:btn-2xl px-4 xl:px-6 border border-3 border-black bg-gradient-45n from-secondary to-tertiary contrast-shadow -rotate-2 hover:rotate-0" style="--shadowColor: var(--color-secondary)" href="https://discord.gg/3EDJxFTv5z" target="_blank" rel="noopener">
+                                    <span class="text-black">Ask us on Discord</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section end -->
+        </div>
+
+        <!-- Wrapper end -->
+
+        <!-- Footer start -->
+        <footer id="uc-footer" class="uc-footer panel overflow-hidden">
+            <div class="footer-outer pt-6 lg:pt-9 xl:pt-10">
+                <img class="position-absolute top-0 start-0 w-full" src="assets/images/common/star.svg" alt="victor">
+                <div class="container sm:max-w-md xl:max-w-lg">
+                    <div class="footer-inner vstack items-center gap-4 sm:gap-6 xl:gap-8 text-center" data-anime="onview: -300; targets: >*; translateY: [24, 0]; opacity: [0, 1]; delay: anime.stagger(100, {start: 200});">
+                        <div class="footer-title">
+                            <div class="category">
+                                <div class="-rotate-2">
+                                    <span class="fs-5 xl:fs-4 text-secondary fw-bold">Follow us!</span>
+                                </div>
+                            </div>
+                            <h2 class="title h4 sm:h3 xl:h2 mb-0 mt-2 text-white text-uppercase ls-0 rotate-1">Join Our Epic Community! 🌟</h2>
+                        </div>
+                        <div class="footer-button">
+                            <a class="btn btn-md sm:btn-xl xl:btn-2xl px-4 xl:px-6 border border-3 border-black bg-gradient-45n from-secondary to-tertiary contrast-shadow -rotate-2 hover:rotate-0" style="--shadowColor: var(--color-secondary)" href="https://discord.gg/3EDJxFTv5z" target="_blank" rel="noopener">
+                                <span class="text-black">Join us on Discord</span>
+                                <span class="fs-4 mb-narrow">🚀</span>
+                            </a>
+                        </div>
+                        <div class="footer-media w-full">
+                            <ul class="nav-x row child-cols-6 lg:child-cols-3 g-2 sm:g-3 xl:g-4 gap-0">
+                                <li>
+                                    <div class="vstack gap-2 p-4 sm:p-5 xl:p-8 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <a class="w-48px lg:w-56px xl:w-64px hover:-rotate-3" href="https://t.me/Marshibameme" target="_blank" rel="noopener"><img src="assets/images/common/telegram.svg" alt="Telegram"></a>
+                                        <span>Telegram</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="vstack gap-2 p-4 sm:p-5 xl:p-8 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <a class="w-48px lg:w-56px xl:w-64px hover:-rotate-3" href="https://x.com/PlayMarshiba"><img src="assets/images/common/twitter.svg" alt="twitter"></a>
+                                        <span>X Platform</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="vstack gap-2 p-4 sm:p-5 xl:p-8 border border-1 border-gray-100 border-opacity-40 rounded-3 -rotate-1" style="background: linear-gradient(20deg, #ffffff17, #0d042c)" >
+                                        <a class="w-48px lg:w-56px xl:w-64px hover:-rotate-3" href="https://mars.marshiba.com" target="_blank" rel="noopener"><img src="assets/images/common/medium.svg" alt="MarShiba"></a>
+                                        <span>MarShiba</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="vstack gap-2 p-4 sm:p-5 xl:p-8 border border-1 border-gray-100 border-opacity-40 rounded-3 rotate-2" style="background: linear-gradient(20deg, #ffffff17, #0d042c)">
+                                        <a class="w-48px lg:w-56px xl:w-64px hover:-rotate-3" href="https://discord.gg/3EDJxFTv5z" target="_blank" rel="noopener"><img src="assets/images/common/discord.svg" alt="Discord"></a>
+                                        <span>Discord</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="footer-menu">
+                            <ul class="nav-x gap-0 row child-cols-auto justify-center gx-4 gy-2 lg:g-4 fs-5 xl:fs-4">
+                                <li><a href="#about">About</a></li>
+                                <li><a href="#roadmap">Roadmap</a></li>
+                                <li><a href="#tokenomics">Token</a></li>
+                                <li><a href="#faq">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-copyright">
+                            <p>Marshiba © 2026, All rights reserved. - Made with ❤️ to dogs and mars colonisation</p>
+                        </div>
+                        <div class="footer-copyright">
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Footer end -->
+
+        <!-- include jquery & bootstrap js -->
+        <script defer src="assets/js/libs/jquery.min.js"></script>
+        <script defer src="assets/js/libs/bootstrap.min.js"></script>
+
+        <!-- include scripts -->
+        <script defer src="assets/js/libs/anime.min.js"></script>
+        <script defer src="assets/js/libs/swiper-bundle.min.js"></script>
+        <script defer src="assets/js/libs/scrollmagic.min.js"></script>
+        <script defer src="assets/js/libs/typed.min.js"></script>
+        <script defer src="assets/js/libs/tilt.min.js"></script>
+        <script defer src="assets/js/libs/split-type.min.js"></script>
+        <script defer src="assets/js/libs/prettify.min.js"></script>
+        <script defer src="assets/js/libs/gsap.min.js"></script>
+        <script defer src="assets/js/core/magic-cursor.js"></script>
+        <script defer src="assets/js/helpers/data-attr-helper.js"></script>
+        <script defer src="assets/js/helpers/swiper-helper.js"></script>
+        <script defer src="assets/js/helpers/splitype-helper.js"></script>
+        <script defer src="assets/js/helpers/anime-helper.js"></script>
+        <script defer src="assets/js/helpers/typed-helper.js"></script>
+        <script defer src="assets/js/helpers/tilt-helper.js"></script>
+        <script defer src="assets/js/core/marquee.js"></script>
+        <script defer src="assets/js/uikit-components-bs.js"></script>
+
+        <!-- include app script -->
+        <script defer src="assets/js/app.js"></script>
+
+        <script>
+            // Schema toggle via URL
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            const getSchema = urlParams.get("schema");
+            if (getSchema === "dark") {
+                setDarkMode(1);
+            } else if (getSchema === "light") {
+                setDarkMode(0);
+            }
+        </script>
+
+
+
+
+
+<script>
+    // Smooth scroll + clean URL
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                e.preventDefault();
+                
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                // Opcjonalnie: aktualizacja URL bez reload (clean URL)
+                history.replaceState(null, '', location.pathname + location.search);
+            }
+        });
+    });
+</script>
+
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const ca = CONFIG.CA;
+        const shortCA = ca.slice(0, 6) + "..." + ca.slice(-4);
+
+        // Tokenomics - pokazuje adres
+        const caTokenomics = document.getElementById('caText-tokenomics');
+        if (caTokenomics) caTokenomics.textContent = `CA: ${shortCA}`;
+
+        // Ustaw data-ca dla kopiowania
+        const copyHero = document.getElementById('copyCA-hero');
+        const copyTokenomics = document.getElementById('copyCA-tokenomics');
+
+        if (copyHero) copyHero.setAttribute('data-ca', ca);
+        if (copyTokenomics) copyTokenomics.setAttribute('data-ca', ca);
+
+        // === DEXSCREENER - NADPISYWANIE LINKU ===
+        const dexBtn = document.getElementById('dexscreener-btn');
+        if (dexBtn && CONFIG.DEXSCREENER && CONFIG.DEXSCREENER !== "https://dexscreener.com/solana/...") {
+            dexBtn.href = CONFIG.DEXSCREENER;
+            console.log("✅ DexScreener link updated to:", CONFIG.DEXSCREENER);
+        }
+    });
+
+    // Kopiowanie CA + "Copied!" feedback
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-ca]").forEach(btn => {
+            const textEl = btn.querySelector("span:first-child");
+            const fullAddress = btn.getAttribute("data-ca");
+            const originalText = textEl ? textEl.textContent : "Copy CA";
+
+            btn.addEventListener("click", async (e) => {
+                e.preventDefault();
+
+                try {
+                    await navigator.clipboard.writeText(fullAddress);
+
+                    if (textEl) {
+                        const oldText = textEl.textContent;
+                        textEl.textContent = "Copied! 🚀";
+                        
+                        setTimeout(() => {
+                            textEl.textContent = oldText;
+                        }, 1500);
+                    }
+                } catch (err) {
+                    console.error("Copy failed", err);
+                }
+            });
+        });
+    });
+</script>
+
+        <script>
+    // Kotwice menu (2026-07-13): własny scroll — zawsze ląduje na POCZĄTKU sekcji (scroll-margin 84px),
+    // niezależnie od skryptów szablonu, które potrafiły przewijać za nisko.
+    document.addEventListener('click', function(e){
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var id = a.getAttribute('href').slice(1);
+        var el = id && document.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth' });
+        history.replaceState(null, '', location.pathname + location.search);
+    }, true);
+    </script>
+    <script>/*MS_HASH_CLEAN*/if(location.hash)history.replaceState(null,'',location.pathname+location.search);</script>
+</body>
+</html>
